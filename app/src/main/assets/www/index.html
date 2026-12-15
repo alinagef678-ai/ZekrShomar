@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#103f39"><meta name="description" content="ذکرشمار همراه؛ اذکار و اعمال ماه‌های قمری با ترجمه و شمارنده آفلاین">
+<title>ذکرشمار همراه</title><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+<header class="topbar"><div class="brand-mark">﷽</div><div><div class="brand-title">ذکرشمار همراه</div><div class="brand-sub">همراه معنوی شما در ماه‌های قمری</div></div><button class="icon-btn" id="themeBtn" title="تغییر پوسته">☼</button></header>
+<main>
+<section class="hero"><div class="hero-pattern"></div><div class="hero-kicker">تقویم عبادی و ذکرشمار</div><h1 id="heroMonth">ماه رجب المرجب</h1><p>هر ذکر، قدمی برای آرامش دل</p><div class="hero-stats"><div><b id="totalToday">۰</b><span>ذکر امروز</span></div><div><b>۱۲</b><span>ماه قمری</span></div><div><b>آفلاین</b><span>همیشه همراه</span></div></div></section>
+<nav class="tabs" aria-label="بخش‌های برنامه"><button class="tab active" data-tab="home">خانه</button><button class="tab" data-tab="months">ماه‌ها</button><button class="tab" data-tab="counter">ذکرشمار</button><button class="tab" data-tab="custom">ذکر دلخواه</button></nav>
+<section id="home" class="panel active">
+<div class="section-head"><div><small>شروع مسیر معنوی</small><h2>دسترسی سریع</h2></div><span class="moon">☾</span></div>
+<div class="quick-grid"><button class="quick-card" data-go="months"><span>▦</span><b>اعمال ماه‌ها</b><small>دعاها و مناسبت‌ها</small></button><button class="quick-card" data-go="counter"><span>◉</span><b>ذکرشمار</b><small>شمارش با یک لمس</small></button><button class="quick-card" data-go="custom"><span>＋</span><b>ذکر شخصی</b><small>ذکر دلخواه خودت</small></button><button class="quick-card" data-go="history"><span>◷</span><b>گزارش من</b><small>پیشرفت و شمارش‌ها</small></button></div>
+<div class="section-head"><div><small>پیشنهاد امروز</small><h2>ذکرهای ماه رجب</h2></div><button class="text-btn" data-go="months">همه اعمال ←</button></div>
+<div id="featuredList" class="zikr-list"></div>
+<div class="note-card"><span>✦</span><div><b>یادآوری</b><p>تعدادها مطابق نقل منبع نمایش داده می‌شوند. هرجا تعداد مشخصی در منبع نیامده باشد، برنامه عددی را به‌عنوان دستور دینی تعیین نمی‌کند.</p></div></div>
+</section>
+<section id="months" class="panel"><div class="section-head"><div><small>تقویم قمری</small><h2>ماه مورد نظر را انتخاب کن</h2></div></div><div id="monthGrid" class="month-grid"></div><div id="monthDetail" class="month-detail"></div></section>
+<section id="counter" class="panel"><div class="section-head"><div><small>شمارش ذکر</small><h2>ذکرشمار</h2></div><button class="text-btn" id="chooseZikr">انتخاب ذکر</button></div><div class="counter-card"><div class="counter-tag" id="counterTag">ذکر منتخب</div><div class="arabic counter-arabic" id="counterArabic">أَسْتَغْفِرُ اللَّهَ وَأَسْأَلُهُ التَّوْبَةَ</div><p id="counterMeaning" class="meaning">از خداوند آمرزش می‌طلبم و از او درخواست توبه می‌کنم.</p><div class="count-ring"><div><strong id="countValue">۰</strong><small>از <span id="countTarget">۱۰۰</span></small></div></div><div class="progress"><i id="progressBar"></i></div><div class="counter-actions"><button class="secondary-btn" id="minusBtn">−</button><button class="count-btn" id="plusBtn">ذکر گفتم <span>＋</span></button><button class="secondary-btn" id="resetBtn">↻</button></div><div class="counter-foot"><span id="counterStatus">شمارش ذخیره می‌شود</span><button class="text-btn" id="changeTarget">تغییر هدف</button></div></div><div class="hint">برای افزایش شمارنده، دکمه سبز را لمس کن.</div></section>
+<section id="custom" class="panel"><div class="section-head"><div><small>کتابخانه شخصی</small><h2>ذکر دلخواه من</h2></div></div><form id="customForm" class="form-card"><label>متن ذکر (عربی یا فارسی)<input id="customText" required placeholder="متن ذکر را وارد کن"></label><label>ترجمه یا توضیح<input id="customMeaning" placeholder="معنی ذکر (اختیاری)"></label><label>تعداد هدف<input id="customTarget" type="number" min="1" value="100" required></label><button class="primary-btn" type="submit">＋ افزودن ذکر</button></form><div class="section-head"><div><small>ذکرهای ثبت‌شده</small><h2>فهرست من</h2></div></div><div id="customList" class="zikr-list"></div></section>
+<section id="history" class="panel"><div class="section-head"><div><small>گزارش شخصی</small><h2>پیشرفت ذکرها</h2></div></div><div class="report-card"><div><b id="allCount">۰</b><span>مجموع شمارش ذخیره‌شده</span></div><div><b id="doneCount">۰</b><span>ذکرهای به هدف رسیده</span></div></div><div id="historyList" class="zikr-list"></div><button class="secondary-wide" id="clearHistory">پاک‌کردن آمار شمارش‌ها</button></section>
+</main>
+<footer><div>ذکرشمار همراه</div><small>نسخه آغازین • محتوای ماه رجب</small></footer>
+</div>
+<div class="modal" id="pickerModal"><div class="modal-box"><div class="modal-head"><b>انتخاب ذکر</b><button class="icon-btn" data-close>×</button></div><div id="pickerList" class="zikr-list"></div></div></div>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body></html>
